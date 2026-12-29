@@ -340,9 +340,11 @@ jobs:
         arch: [x86_64, arm64]
         include:
           - arch: x86_64
-            runner: macos-26-intel
+            runner: macos-latest
+            conda-architecture: x64
           - arch: arm64
             runner: macos-latest
+            conda-architecture: arm64
             # Upstream tests macOS only as x86_64 (under Rosetta). Built natively
             # for arm64, the ray-traced 200x200 image of this test differs from
             # its reference in 73 channel values, and the test compares exactly.
@@ -369,6 +371,7 @@ jobs:
         uses: conda-incubator/setup-miniconda@v4
         with:
           miniforge-version: latest
+          architecture: ${{ matrix.conda-architecture }}
           python-version: ${{ matrix.python-version }}
           activate-environment: build
           channels: conda-forge
